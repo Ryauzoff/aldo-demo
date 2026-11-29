@@ -452,6 +452,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <script src="style.js" defer></script>
 <script id="aldo-js">
 document.querySelectorAll('.s-board__price, .s-board__dots').forEach((el) => { el.style.display = 'none'; });
+</script><script id="bar-cta">
+(function () {
+  var btn = document.querySelector('.s-bar .s-btn--sm');
+  if (!btn) return;
+  var mq = matchMedia('(max-width: 860px)');
+  function apply() {
+    if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
+    else { btn.textContent = 'Записаться'; btn.setAttribute('href', '#widget'); }
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+})();
 </script><script id="fix-prod-dock">
 (function () {
   var dock = document.querySelector('.s-dock');
