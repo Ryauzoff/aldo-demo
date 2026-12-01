@@ -51,8 +51,12 @@ body { background: var(--c-canvas); }
   background: var(--c-surface);
   border-color: color-mix(in srgb, var(--c-ink) 14%, transparent);
 }
-.s-chip span { background: color-mix(in srgb, var(--c-ink) 6%, transparent); border-color: color-mix(in srgb, var(--c-ink) 16%, transparent); }
-.s-chip input:checked + span { background: color-mix(in srgb, var(--c-accent) 18%, transparent); border-color: var(--c-accent); }
+/* Плашки услуг: на тёмном фоне подсветка 6% ложилась прямоугольником под самой
+   надписью, и кнопка выглядела как выделенный текст. Тонировка ушла на всю плашку. */
+.s-chip { background: color-mix(in srgb, var(--c-ink) 5%, transparent); border-color: color-mix(in srgb, var(--c-ink) 16%, transparent); }
+.s-chip:hover { background: color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.s-chip span { background: none; border-color: transparent; }
+.s-chip:has(input:checked) { background: color-mix(in srgb, var(--c-accent) 18%, transparent); border-color: var(--c-accent); }
 .s-note, .s-demo, .s-send__note { color: var(--c-ink-soft); }
 .s-demo { background: color-mix(in srgb, var(--c-accent) 14%, transparent); border-color: color-mix(in srgb, var(--c-accent) 34%, transparent); }
 .s-board__row { border-color: color-mix(in srgb, var(--c-ink) 12%, transparent); }
