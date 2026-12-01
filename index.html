@@ -11,7 +11,7 @@
 <meta property="og:description" content="Берёмся за смелые идеи и исполняем безупречно">
 <meta property="og:image" content="assets/hero.webp">
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 rx=%275%27 fill=%27%2334313a%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 rx=%275%27 fill=%27%23c8553d%27/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/tenor-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/onest-400-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -22,7 +22,7 @@
 @font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/onest-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-:root { --c-canvas: #f3e7e4; --c-surface: #fbf6f4; --c-ink: #2b292e; --c-ink-soft: #645b62; --c-accent: #34313a; --c-accent-ink: #f8f0ee; --c-accent-deep: #8c4b55; --f-display: "Tenor Sans", "Georgia", serif; --f-text: "Onest", "Segoe UI", system-ui, sans-serif; --h1k: 1; }
+:root { --c-canvas: #f6f2ec; --c-surface: #ffffff; --c-ink: #1f1c1a; --c-ink-soft: #615a53; --c-accent: #c8553d; --c-accent-ink: #fff8f3; --c-accent-deep: #a8432d; --f-display: "Tenor Sans", "Georgia", serif; --f-text: "Onest", "Segoe UI", system-ui, sans-serif; --h1k: 1; }
 </style>
 <link rel="stylesheet" href="style-prod.css">
 <style id="theme-prod">
@@ -118,22 +118,61 @@ h1, h2, h3, .s-widget__title, .s-board__price, .s-total b,
    Цвета, шрифты и композиция остаются сайта. Телефонные проверки: prod-fix.mjs, размеры
    390x844, 384x695 и 360x740, плюс проверки фото, нижней панели и звёзд. */
 
+/* Шапка: название салона крупнее, чем в шаблоне (там ровно 1rem, и название читалось
+   как подпись), рядом подпись из styles.json, поле brandSuffix: «Мк Бьюти клаб - салон красоты».
+   На телефоне подпись не прячется, а уходит второй строкой и без чёрточки: в одну строку
+   она не помещается рядом с кнопкой «Услуги» и выбивала горизонтальную прокрутку. */
+.s-bar__brand { font-size: clamp(1.08rem, 1.05vw, 1.3rem); }
+.s-bar__note { margin-left: .3em; font-weight: 400; font-size: .9em; color: var(--c-ink-soft); }
+/* Знак клиента вместо цветного кружка шаблона. Логотипы у салонов разные по пропорциям,
+   поэтому задаём только высоту: ширина считается сама, и знак не плющится. */
+.s-bar__brand .s-bar__logo { height: clamp(30px, 2.1vw, 38px); width: auto; flex: none; display: block; }
+/* Название и подпись живут одной колонкой справа от знака. Иначе на телефоне подпись
+   уходила второй строкой от края ссылки и наезжала на логотип: у «Пермского стиля»
+   «ТЕРРИТОРИЯ КРАСОТЫ» залезала на арку. В колонке подпись всегда начинается
+   ровно под названием, на любой ширине экрана. */
+.s-bar__brand .s-bar__name { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.15; min-width: 0; }
+@media (min-width: 861px) {
+  .s-bar__brand .s-bar__name { flex-direction: row; align-items: baseline; gap: 0; }
+}
+@media (max-width: 860px) {
+  .s-bar__brand { flex-wrap: wrap; row-gap: 1px; line-height: 1.15; font-size: 1.06rem; }
+  .s-bar__note { flex-basis: 100%; margin-left: 0; padding-left: 1.35em; font-size: .74rem; }
+  .s-bar__dash { display: none; }
+  .s-bar__brand .s-bar__logo { height: 30px; }
+  .s-bar__brand .s-bar__name .s-bar__note { flex-basis: auto; padding-left: 0; }
+}
+
+/* Широкое окно: полотно 1200 px оставляло по краям по 350 px пустоты, а текстовая
+   колонка первого экрана выходила всего 496 px. Из-за этого крупный офер ломался
+   на пять коротких строк. Расширяем полотно, и офер встаёт в три строки, оставаясь
+   крупным, а фото бизнеса получает больше ширины. Проверка prod-fix сторожит,
+   что фото и форма по-прежнему целиком в первом экране. */
+@media (min-width: 1360px) {
+  :root { --wrap: 1320px; }
+}
+
 @media (min-width: 861px) {
   .s-hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
     gap: clamp(28px, 3.5vw, 48px);
     padding-block: clamp(24px, 4svh, 52px) 36px;
   }
-  .s-hero h1 { font-size: calc(clamp(2.15rem, 3.35vw, 3.15rem) * var(--h1k, 1)); }
+  /* Офер должен бросаться в глаза: на высоком окне заголовок крупнее шаблонного (3,6 rem
+     против 3,15). Больше нельзя: колонка текста на 1200 px полотне около 500 px, и при
+     4,2 rem заголовок разваливался на шесть строк и выталкивал фото из первого экрана
+     на 1536x864 (проверка prod-fix поймала). Ступени для низких окон ниже не трогаем,
+     там высота считается от svh. */
+  .s-hero h1 { font-size: calc(clamp(2.3rem, 3.9vw, 3.6rem) * var(--h1k, 1)); }
   .s-eyebrow { margin-bottom: 12px; font-size: .76rem; }
-  .s-lead { margin-top: 14px; font-size: 1.03rem; line-height: 1.5; max-width: 36em; }
-  .s-ticks { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 20px; }
+  .s-lead { margin-top: 10px; font-size: 1.03rem; line-height: 1.5; max-width: 36em; }
+  .s-ticks { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 14px; }
   .s-ticks li { padding-left: 28px; font-size: .93rem; }
   .s-ticks li::before { width: 19px; height: 19px; }
   .s-ticks li::after { left: 6px; top: calc(.1em + 4px); width: 5px; height: 9px; }
-  .s-rating { margin-top: 16px; font-size: .88rem; }
+  .s-rating { margin-top: 12px; font-size: .88rem; }
   .s-rating b { font-size: 1rem; }
-  .s-hero__photo { margin-top: 20px; }
+  .s-hero__photo { margin-top: 12px; }
   .s-hero__photo figcaption { font-size: .78rem; }
 
   /* форма записи: компактные чипы, услуги в две колонки */
@@ -334,12 +373,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 </style>
 </head>
-<body class="s-prod" id="top" data-wa="+7 950 441-75-76" data-tg="@aldocoppola_perm" data-max="">
+<body class="s-prod" id="top" data-tg="@aldocoppola_perm" data-max="" data-msg-channel="vk" data-msg-user="aldocoppola_perm">
 <header class="s-bar" data-s-bar>
   <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Aldo Coppola</a>
   <div class="s-bar__right">
     <a class="s-bar__tel" href="tel:+73422129912">+7 342 212-99-12</a>
-    <a class="s-btn s-btn--sm" href="#widget">Записаться</a>
+    <a class="s-btn s-btn--sm" href="#prices">Выбрать услугу</a>
   </div>
 </header>
 <main>
@@ -349,7 +388,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <h1>Премиальный салон в центре Перми</h1>
       <p class="s-lead">Берёмся за смелые идеи и исполняем безупречно</p>
       <ul class="s-ticks"><li>Онлайн-запись на карточке</li><li>Особняк в центре</li></ul>
-      <p class="s-rating"><b>4,2</b> в 2ГИС · 28 отзывов, 60 оценок</p>
+      <p class="s-rating"><b>4,2</b> в 2ГИС · 28 отзывов</p>
       <figure class="s-hero__photo"><img class="" src="assets/hero.webp" alt="Зал салона Aldo Coppola: колонна и люстра" loading="lazy" decoding="async" style="object-position:50% 45%"></figure>
     </div>
     <div class="s-hero__widget" id="widget"><form class="s-widget" data-s-booking data-days="7" data-closed="" data-slots="10:00,11:00,12:00,13:00,14:00,15:00,16:00,17:00" data-message="Здравствуйте! Хочу записаться в салон Aldo Coppola: {услуга}, {день} в {время}." onsubmit="return false">
@@ -361,8 +400,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <fieldset><legend>Время</legend><div class="s-chips" data-s-times></div></fieldset>
       <div class="s-bubble" aria-live="polite"><span class="s-bubble__label">Ваше сообщение</span><p data-s-bubble></p></div>
       <div class="s-send">
-        <a class="s-btn s-btn--wide" data-s-msg="whatsapp" href="#">Записаться в WhatsApp</a>
-        <a class="s-btn s-btn--ghost" data-s-msg="telegram" href="#">Telegram</a>
+        <a class="s-btn s-btn--wide" data-s-msg="msg" href="#">Записаться в ВКонтакте</a>
       </div>
       <p class="s-send__note" data-s-copied hidden>Текст скопирован, вставьте его в чат.</p>
       
@@ -409,14 +447,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <header class="s-section__head"><h2>Как проходит запись</h2></header>
     <ol class="s-steps">
       <li class="s-steps__item"><span class="s-steps__n">01</span><h3>Выбираете услугу и время</h3><p>На этой странице: услуга, день и время.</p></li>
-      <li class="s-steps__item"><span class="s-steps__n">02</span><h3>Заявка уходит в WhatsApp</h3><p>Администратор подтверждает запись в рабочее время.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">02</span><h3>Заявка уходит в мессенджер</h3><p>Администратор подтверждает запись в рабочее время.</p></li>
       <li class="s-steps__item"><span class="s-steps__n">03</span><h3>Приходите в особняк</h3><p>Вход с улицы, вас встречает администратор.</p></li>
       <li class="s-steps__item"><span class="s-steps__n">04</span><h3>Мастер делает своё дело</h3><p>Стрижка, цвет, ногти, брови или косметология.</p></li>
       <li class="s-steps__item"><span class="s-steps__n">05</span><h3>Возвращаетесь к своему мастеру</h3><p>Гости пишут, что нашли мастера и держатся за него.</p></li>
     </ol>
   </section>
 
-  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Покрытие на ногтях, тёмный и нюдовый оттенки" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work2.webp" alt="Нюдовый и красный маникюр с тонким дизайном" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work3.webp" alt="Длинные ногти с нюдовым покрытием" loading="lazy" decoding="async"></figure></section>
+  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Покрытие на ногтях, тёмный и нюдовый оттенки" loading="lazy" decoding="async"><figcaption>Маникюр с покрытием</figcaption></figure><figure><img class="" src="assets/work2.webp" alt="Нюдовый и красный маникюр с тонким дизайном" loading="lazy" decoding="async"><figcaption>Цветное покрытие</figcaption></figure><figure><img class="" src="assets/work3.webp" alt="Длинные ногти с нюдовым покрытием" loading="lazy" decoding="async"><figcaption>Форма и покрытие</figcaption></figure></section>
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Что обещаем</h2></header>
@@ -434,7 +472,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <li><blockquote>«Отличный салон, в который можно смело приходить за СТАБИЛЬНО хорошим результатом. Дружелюбные, внимательные сотрудники, опытные мастера, которые работают на качественных материалах. Единственный салон в городе, в котором поддерживают идею эксперимента, а не настаивают на классике!»</blockquote><p class="s-reviews__who">City spirit · 22 сентября 2025</p></li>
       <li><blockquote>«Салон премиального класса. В Перми, пожалуй, лучший в плане расположения, интерьера, косметики, на которой работают мастера»</blockquote><p class="s-reviews__who">Любовь Дубосэрос · 18 ноября 2024</p></li>
     </ul>
-    <p class="s-note">Отзывы с карточки салона в 2ГИС, без правок.</p>
+    <p class="s-note">Отзывы с карточки в 2ГИС, без правок.</p>
   </section>
 
   
@@ -446,11 +484,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div><dt>Адрес</dt><dd>Екатерининская улица, 57, Пермь</dd></div>
         <div><dt>Часы</dt><dd>по записи, сегодня с 9:00 до 18:00</dd></div>
         <div><dt>Телефон</dt><dd><a href="tel:+73422129912">+7 342 212-99-12</a></dd></div>
-        <div><dt>ВКонтакте</dt><dd><a href="https://vk.ru/aldocoppola_perm" target="_blank" rel="noopener">vk.ru/aldocoppola_perm</a></dd></div>      </dl>
+        <div><dt>ВКонтакте</dt><dd><a href="https://vk.ru/aldocoppola_perm" target="_blank" rel="noopener">vk.ru/aldocoppola_perm</a></dd></div>
+      </dl>
       <div class="s-contacts__actions">
         <a class="s-btn" href="#widget">Записаться</a>
-        <a class="s-btn s-btn--ghost" data-s-msg="whatsapp" href="#">WhatsApp</a>
-        <a class="s-btn s-btn--ghost" data-s-msg="telegram" href="#">Telegram</a>
+        
+        <a class="s-btn s-btn--ghost" data-s-msg="msg" href="#">Написать в ВКонтакте</a>
       </div>
     </div>
   </section>
@@ -458,7 +497,39 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <footer class="s-foot"><p>Aldo Coppola · Пермь</p><p>Волосы, ногти, брови и косметология в центре Перми</p></footer>
 <nav class="s-dock" aria-label="Быстрая связь"><a class="s-btn" href="#widget">Записаться</a><a class="s-btn s-btn--ghost" href="tel:+73422129912">Позвонить</a></nav>
 <script src="style.js" defer></script>
-<script id="fix-prod-dock">
+<script id="bar-cta">
+(function () {
+  var btn = document.querySelector('.s-bar .s-btn--sm');
+  if (!btn) return;
+  var mq = matchMedia('(max-width: 860px)');
+  function apply() {
+    if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
+    else { btn.textContent = 'Выбрать услугу'; btn.setAttribute('href', '#prices'); }
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script><script id="msg-route">
+(function () {
+  var channel = document.body.dataset.msgChannel;
+  var user = document.body.dataset.msgUser || '';
+  if (!channel) return;
+  addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-s-msg]') : null;
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var bubble = document.querySelector('[data-s-bubble]');
+    var text = bubble ? bubble.textContent : '';
+    if (text && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var note = document.querySelector('[data-s-copied]');
+    if (note) { note.hidden = false; setTimeout(function () { note.hidden = true; }, 5000); }
+    if (channel === 'max') window.open('https://max.ru/' + user, '_blank', 'noopener');
+    else if (channel === 'vk') window.open('https://vk.me/' + user, '_blank', 'noopener');
+    else if (channel === 'tg') window.open('https://t.me/' + user, '_blank', 'noopener');
+  }, true);
+})();
+</script><script id="fix-prod-dock">
 (function () {
   var dock = document.querySelector('.s-dock');
   if (!dock) return;
@@ -482,17 +553,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   setTimeout(check, 400);
 })();
 </script>
-<script id="bar-cta">
-(function () {
-  var btn = document.querySelector('.s-bar .s-btn--sm');
-  if (!btn) return;
-  var mq = matchMedia('(max-width: 860px)');
-  function apply() {
-    if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
-    else { btn.textContent = 'Записаться'; btn.setAttribute('href', '#widget'); }
-  }
-  apply();
-  if (mq.addEventListener) mq.addEventListener('change', apply);
-})();
-</script></body>
+</body>
 </html>
